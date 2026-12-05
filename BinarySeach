@@ -1,0 +1,13 @@
+### Use this when the answer is guaranteed to exist inside the range, and you are narrowing down to it. Your problem is this kind.
+
+```
+int left = min, right = max;
+while (left < right) {
+    int mid = left + (right - left) / 2;
+    if (condition(mid)) right = mid;       // mid might be the answer, keep it
+    else left = mid + 1;                    // mid is definitely not, drop it
+}
+return left; 
+```
+
+The condition is any yes/no question about mid that answers "is the answer at mid or to its left?"
